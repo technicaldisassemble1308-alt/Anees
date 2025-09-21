@@ -16,25 +16,43 @@ interface ImageShowcaseProps {
   onBack: () => void;
 }
 
-// TODO: Replace with user's actual images when provided
+// Your beautiful uploaded memories
+import image1 from '@assets/1c0c1e67-0825-4444-993a-a5939a8941e3.jpeg';
+import image2 from '@assets/450a2877-a710-43ae-8046-a297aec679bd.jpeg';
+import image3 from '@assets/736a8031-d02b-4bfc-96c5-836dc94f7036.jpeg';
+import image4 from '@assets/8-w98JJ2wC4fCx5FM.png';
+import image5 from '@assets/9b3677b6-d72b-4428-a479-b905966af0cf.jpeg';
+
 const placeholderImages = [
   {
     id: 1,
-    src: '/api/placeholder/800/600',
-    alt: 'Upload your first special photo',
-    caption: 'Your beautiful memories will appear here'
+    src: image1,
+    alt: 'Our First Special Memory',
+    caption: 'The beginning of our beautiful love story'
   },
   {
     id: 2,
-    src: '/api/placeholder/800/600',
-    alt: 'Upload your second special photo',
-    caption: 'Each photo tells our love story'
+    src: image2,
+    alt: 'Adventures Together',
+    caption: 'Every moment with you is magical'
   },
   {
     id: 3,
-    src: '/api/placeholder/800/600',
-    alt: 'Upload your third special photo',
-    caption: 'Moments that make my heart smile'
+    src: image3,
+    alt: 'Perfect Moments',
+    caption: 'When everything just feels right'
+  },
+  {
+    id: 4,
+    src: image4,
+    alt: 'Growing Closer',
+    caption: 'Falling more in love every day'
+  },
+  {
+    id: 5,
+    src: image5,
+    alt: 'Forever Starts Now',
+    caption: 'Ready for our next chapter together'
   }
 ];
 
