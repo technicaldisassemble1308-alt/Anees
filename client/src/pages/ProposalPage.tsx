@@ -1,41 +1,50 @@
-import { useRef } from 'react';
-import HeroSection from '@/components/HeroSection';
-import LoveStoryTimeline from '@/components/LoveStoryTimeline';
-import PhotoGallery from '@/components/PhotoGallery';
-import HeartPuzzle from '@/components/HeartPuzzle';
-import ProposalReveal from '@/components/ProposalReveal';
+import { useState } from 'react';
+import ProposalDashboard from '@/components/ProposalDashboard';
+import ImageShowcase from '@/components/ImageShowcase';
+import MessageCenter from '@/components/MessageCenter';
+import MusicPlayer from '@/components/MusicPlayer';
+import FinalProposal from '@/components/FinalProposal';
 import ThemeToggle from '@/components/ThemeToggle';
 
-export default function ProposalPage() {
-  const timelineRef = useRef<HTMLDivElement>(null);
+type CurrentView = 'dashboard' | 'images' | 'messages' | 'music' | 'proposal';
 
-  const scrollToTimeline = () => {
-    timelineRef.current?.scrollIntoView({ 
-      behavior: 'smooth',
-      block: 'start'
-    });
-  };
+export default function ProposalPage() {
+  const [currentView, setCurrentView] = useState<CurrentView>('dashboard');
+
+  const handleShowImages = () => setCurrentView('images');
+  const handleShowMessages = () => setCurrentView('messages');
+  const handlePlayMusic = () => setCurrentView('music');
+  const handleShowProposal = () => setCurrentView('proposal');
+  const handleBackToDashboard = () => setCurrentView('dashboard');
 
   return (
     <div className="min-h-screen bg-background">
       <ThemeToggle />
       
-      {/* Hero Section */}
-      <HeroSection onScrollToStory={scrollToTimeline} />
+      {currentView === 'dashboard' && (
+        <ProposalDashboard
+          onShowImages={handleShowImages}
+          onShowMessages={handleShowMessages}
+          onPlayMusic={handlePlayMusic}
+          onShowProposal={handleShowProposal}
+        />
+      )}
       
-      {/* Love Story Timeline */}
-      <div ref={timelineRef}>
-        <LoveStoryTimeline />
-      </div>
+      {currentView === 'images' && (
+        <ImageShowcase onBack={handleBackToDashboard} />
+      )}
       
-      {/* Photo Gallery */}
-      <PhotoGallery />
+      {currentView === 'messages' && (
+        <MessageCenter onBack={handleBackToDashboard} />
+      )}
       
-      {/* Interactive Heart Puzzle */}
-      <HeartPuzzle />
+      {currentView === 'music' && (
+        <MusicPlayer onBack={handleBackToDashboard} />
+      )}
       
-      {/* Final Proposal Reveal */}
-      <ProposalReveal />
+      {currentView === 'proposal' && (
+        <FinalProposal onBack={handleBackToDashboard} />
+      )}
     </div>
   );
 }
