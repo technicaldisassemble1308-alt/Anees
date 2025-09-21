@@ -27,14 +27,16 @@ interface MusicPlayerProps {
   onBack: () => void;
 }
 
-// TODO: Replace with user's actual romantic songs
+// Your special romantic song
+import roohKaSukoonSong from '@assets/Rooh Ka Sukoon.mp3';
+
 const playlist: Song[] = [
   {
     id: 1,
-    title: "Our First Dance",
-    artist: "Your Favorite Artist",
-    description: "The song that was playing when we first danced together",
-    audioUrl: "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" // Placeholder
+    title: "Rooh Ka Sukoon",
+    artist: "Your Special Song",
+    description: "The melody that speaks to our hearts",
+    audioUrl: roohKaSukoonSong
   },
   {
     id: 2,
@@ -46,7 +48,7 @@ const playlist: Song[] = [
   {
     id: 3,
     title: "All of Me",
-    artist: "John Legend",
+    artist: "John Legend", 
     description: "You have all of me, forever and always",
     audioUrl: "https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" // Placeholder
   },
